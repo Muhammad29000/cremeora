@@ -1,0 +1,94 @@
+
+<section class="menu-page">
+
+  <div class="menu-hero">
+    <span class="menu-tag">✦ MADE WITH LOVE</span>
+
+    <h1>Our Sweet <em>Collection</em></h1>
+
+    <p>
+      Explore our handcrafted desserts, made to turn
+      every little moment into something special.
+    </p>
+  </div>
+
+  <div class="menu-categories">
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="activeCategory === category"
+        [attr.aria-pressed]="activeCategory === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <div class="menu-grid">
+
+    @for (dessert of filteredDesserts; track dessert.name) {
+      <article class="menu-card">
+
+        <div class="menu-image">
+
+          @if (dessert.label) {
+            <span class="menu-label">{{ dessert.label }}</span>
+          }
+
+          <img
+            [src]="dessert.image"
+            [alt]="dessert.alt"
+            loading="lazy"
+          />
+
+          <span class="image-category">{{ dessert.category }}</span>
+
+        </div>
+
+        <div class="menu-info">
+
+          <div class="menu-details">
+            <span class="menu-category">{{ dessert.category }}</span>
+
+            <h3>{{ dessert.name }}</h3>
+
+            <p>{{ dessert.description }}</p>
+          </div>
+
+          <div class="menu-card-bottom">
+  <span class="menu-price">{{ dessert.price }}</span>
+
+  <a
+    class="menu-arrow"
+    [href]="getWhatsAppLink(dessert.name)"
+    target="_blank"
+    rel="noopener noreferrer"
+    [attr.aria-label]="'Order ' + dessert.name">
+    ↗
+  </a>
+</div>
+
+        </div>
+
+      </article>
+    }
+
+  </div>
+
+  <div class="menu-note">
+    <span class="note-tag">✦ SOMETHING SPECIAL</span>
+
+    <h2>A little sweetness goes a long way.</h2>
+
+    <p>
+      Have a special dessert in mind? Get in touch with us
+      for custom orders.
+    </p>
+
+    <a routerLink="/contact">
+      Order Something Special <span>↗</span>
+    </a>
+  </div>
+
+</section>

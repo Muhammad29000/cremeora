@@ -1,1 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-primary: #f7f5e9;
+  --bg-secondary: #efeddf;
+  --bg-card: #fffdf5;
+  --text-primary: #34382b;
+  --text-secondary: #777965;
+  --accent: #899365;
+  --accent-dark: #78865b;
+  --border-color: rgba(92, 99, 61, 0.15);
+  --button-bg: #78865b;
+  --button-text: #ffffff;
+  --shadow-color: rgba(55, 60, 35, 0.08);
+}
+
+html.dark-theme {
+  --bg-primary: #171b14;
+  --bg-secondary: #20261b;
+  --bg-card: #272e21;
+  --text-primary: #f2f0df;
+  --text-secondary: #c0c5b1;
+  --accent: #b4c18d;
+  --accent-dark: #89996a;
+  --border-color: rgba(235, 238, 216, 0.14);
+  --button-bg: #78865b;
+  --button-text: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+}

@@ -1,0 +1,96 @@
+
+<header class="navbar" [class.dark-mode]="darkMode">
+
+  <!-- BRAND -->
+  <a routerLink="/" class="logo" (click)="closeMenu()">
+    Crème<span>ora</span><i>.</i>
+  </a>
+
+  <!-- NAVIGATION -->
+  <nav class="nav-links" [class.open]="isMenuOpen">
+
+    <div class="mobile-menu-heading">
+      <span>DISCOVER CRÈMEORA</span>
+      <span>Sweet moments, made special.</span>
+    </div>
+
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeMenu()">
+      Home
+    </a>
+
+    <a
+      routerLink="/menu"
+      routerLinkActive="active"
+      (click)="closeMenu()">
+      Our Menu
+    </a>
+
+    <a
+      routerLink="/about"
+      routerLinkActive="active"
+      (click)="closeMenu()">
+      Our Story
+    </a>
+
+    <a
+      routerLink="/contact"
+      routerLinkActive="active"
+      (click)="closeMenu()">
+      Contact
+    </a>
+
+    <div class="mobile-menu-footer">
+      MADE WITH LOVE, SERVED WITH JOY ♡
+    </div>
+
+    <a
+      routerLink="/menu"
+      class="mobile-order-btn"
+      (click)="closeMenu()">
+      <span>Order Now</span>
+      <span>↗</span>
+    </a>
+
+  </nav>
+
+  <!-- RIGHT ACTIONS -->
+  <div class="nav-actions">
+
+    <!-- THEME TOGGLE -->
+    <button
+      class="theme-toggle"
+      (click)="toggleTheme()"
+      [attr.aria-label]="darkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+      type="button">
+
+      <span>{{ darkMode ? '☀' : '☾' }}</span>
+
+    </button>
+
+    <!-- DESKTOP ORDER BUTTON -->
+    <a routerLink="/menu" class="nav-cta">
+      <span>Order Now</span>
+      <span class="cta-arrow">↗</span>
+    </a>
+
+    <!-- MOBILE HAMBURGER -->
+    <button
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      [class.menu-open]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-label="Toggle navigation"
+      type="button">
+
+      <span [class.active]="isMenuOpen"></span>
+      <span [class.active]="isMenuOpen"></span>
+
+    </button>
+
+  </div>
+
+</header>
